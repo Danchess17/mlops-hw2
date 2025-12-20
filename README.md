@@ -90,17 +90,17 @@ python3 scripts/step2_vit_profile_and_ai.py --device cpu --image-size 224
 thop results (reported for **batch=1**; for other batch sizes FLOPs scale approximately linearly):
 
 - **ViT wrapper** (`google/vit-base-patch16-224-in21k` + proj32):  
-  MACs \(= 1.686 \cdot 10^{10}\) → **FLOPs \(\approx 2 \cdot MACs = 3.373 \cdot 10^{10}\)**, params \(= 8.626 \cdot 10^{7}\)
+  MACs = 1.686e10 → **FLOPs ≈ 2×MACs = 3.373e10**, params = 8.626e7
 > Примечание: `thop` в большинстве случаев считает MACs. В отчёте я использую стандартное приближение **FLOPs ≈ 2×MACs** (умножение+сложение).
 
 FLOPs scaling for the required batch sizes (scaled from the `batch=1` profile):
 
 | Batch | MACs | FLOPs~ |
 |---:|---:|---:|
-| 4 | \(6.745 \cdot 10^{10}\) | \(1.349 \cdot 10^{11}\) |
-| 32 | \(5.396 \cdot 10^{11}\) | \(1.079 \cdot 10^{12}\) |
-| 128 | \(2.159 \cdot 10^{12}\) | \(4.317 \cdot 10^{12}\) |
-| 512 | \(8.634 \cdot 10^{12}\) | \(1.727 \cdot 10^{13}\) |
+| 4 | 6.745e10 | 1.349e11 |
+| 32 | 5.396e11 | 1.079e12 |
+| 128 | 2.159e12 | 4.317e12 |
+| 512 | 8.634e12 | 1.727e13 |
 
 ### 2.2 Арифметическая интенсивность (FP32)
 
@@ -110,8 +110,8 @@ FLOPs scaling for the required batch sizes (scaled from the `batch=1` profile):
 
 Ключевые операции, которые оценивались:
 - QKV linear (hidden→3·hidden)
-- attention score matmul \(QK^T\)
-- attention apply matmul \(Attn·V\)
+- attention score matmul QK^T
+- attention apply matmul Attn·V
 - output projection
 - MLP (fc1 + fc2)
 
@@ -129,9 +129,8 @@ AI (FLOPs/byte) по batch:
 ### 2.3 Roofline-оценка для Nvidia A10 (FP32)
 
 Для грубой roofline-границы используем:
-\[
-AI_{threshold} = \\frac{Peak\\_FLOPs}{Memory\\_Bandwidth}
-\]
+
+AI_threshold = Peak_FLOPs / Memory_Bandwidth
 
 Для **Nvidia A10** (FP32) ориентировочно:
 - Peak FP32: **~31.2 TFLOPs**
@@ -142,9 +141,7 @@ Source (A10 specs):
 - [NVIDIA A10 datasheet (PDF)](https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a10/pdf/datasheet-new/nvidia-a10-datasheet.pdf)
 
 Тогда:
-\[
-AI_{threshold} \\approx \\frac{31.2\\cdot10^{12}}{600\\cdot10^{9}} \\approx 52\\ \\text{FLOPs/byte}
-\]
+AI_threshold ≈ (31.2e12) / (600e9) ≈ 52 FLOPs/byte
 
 Вывод:
 - **Memory-bound** (AI < 52): в ViT блоке матмулы внимания **QK^T / AttnV** (AI ~ 19.4).
