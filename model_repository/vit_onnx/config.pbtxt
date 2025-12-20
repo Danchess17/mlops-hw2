@@ -1,0 +1,23 @@
+name: "vit_onnx"
+platform: "onnxruntime_onnx"
+max_batch_size: 512
+
+input [
+  {
+    name: "PIXEL_VALUES"
+    data_type: TYPE_FP32
+    dims: [ 3, 224, 224 ]  # CHW, excluding batch
+  }
+]
+
+output [
+  {
+    name: "EMBEDDINGS_32"
+    data_type: TYPE_FP32
+    dims: [ 32 ]  # excluding batch
+  }
+]
+
+instance_group [
+  { kind: KIND_CPU }
+]

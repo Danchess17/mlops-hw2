@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# Local artifacts
+artifacts/
+
+# Triton model binaries (keep configs and python code, but ignore large model files)
+model_repository/**/1/*.onnx
+model_repository/**/1/*.onnx.data
+model_repository/**/1/*.plan
+
+# Perf reports (metrics are summarized in README)
+reports/
+
+# Triton python backend caches (can be created by docker, sometimes as root)
+model_repository/**/__pycache__/
+
+

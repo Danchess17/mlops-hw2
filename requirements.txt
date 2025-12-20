@@ -1,0 +1,8 @@
+numpy>=1.26.0
+onnx>=1.16.0
+onnxscript>=0.2.0
+onnxruntime>=1.18.0
+thop>=0.1.1
+transformers>=4.40.0
+requests>=2.31.0
+
